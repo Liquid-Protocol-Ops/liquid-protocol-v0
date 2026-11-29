@@ -13,7 +13,7 @@ wstDIEM (Wrapped Staked DIEM) is an ERC-20 vault share token representing a pro-
 
 The vault does three things:
 1. **Stakes DIEM** on Venice, acquiring inference capacity (sDIEM)
-2. **Settles inference revenue** from venue adapters (USDC from AntSeed, Surplus, X402) into more DIEM, compounding the rate for all holders
+2. **Settles inference revenue** from venue adapters (USDC from AntSeed and Surplus; Gondola adapter written, not deployed; X402 v5-only) into more DIEM, compounding the rate for all holders
 3. **Routes Liquid Protocol fees** (WETH from token launches) through the FeeRouter into additional DIEM
 
 ---
@@ -64,6 +64,7 @@ The vault does three things:
 | Router | `0x74ad4532133Ba538945a5371D249560E66CC7c71` | WETH/VVV entry, Morpho leverage loop |
 | AntSeedAdapter | `0xed98A5f4F3AcFd0752A81FDd03DD28b7A44A18b7` | AntSeed USDC settlement |
 | SurplusAdapter | `0x91b3E39Ef6335D97876AdB4448A998c7cbD3885F` | Surplus AI USDC settlement |
+| GondolaAdapter | _(not deployed)_ | Gondola (gondola-ai.com) USDC payouts, by plain transfer |
 | X402Adapter | _(not deployed for v6)_ | X402 micropayment settlement — v5-only, unregistered on v6 |
 | SurplusStakingWrapper | `0x1A74750eb49c2f6C8C44B9eadaE5C55C7941F271` | Referral deposit wrapper |
 | AgentTGERegistry | `0xb13830e7f72Eef167A7F188285feBa5f7C1198Ef` | Agent lifecycle tracking |

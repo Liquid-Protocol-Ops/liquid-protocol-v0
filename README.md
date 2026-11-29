@@ -100,7 +100,7 @@ All contracts are verified on Basescan with explicit Liquid Protocol source code
 
 ## wstDIEM Vault (Base Mainnet)
 
-A second subsystem in this repo (`src/vault/`): an ERC-4626 wrapper for staked DIEM from [Venice AI](https://venice.ai). Depositing DIEM stakes it on Venice (`DIEM.stake()`) and mints **wstDIEM** — a liquid, transferable, yield-bearing token. The vault monetizes its Venice inference budget by selling it on Surplus and compounds the proceeds back in (`creditDIEM()`), so the wstDIEM/DIEM exchange rate is a one-way ratchet. wstDIEM stays composable across Curve, Uniswap v4, and Morpho.
+A second subsystem in this repo (`src/vault/`): an ERC-4626 wrapper for staked DIEM from [Venice AI](https://venice.ai). Depositing DIEM stakes it on Venice (`DIEM.stake()`) and mints **wstDIEM** — a liquid, transferable, yield-bearing token. The vault monetizes its Venice inference budget by selling it on inference marketplaces (Surplus, AntSeed) and compounds the proceeds back in (`creditDIEM()`), so the wstDIEM/DIEM exchange rate is a one-way ratchet. wstDIEM stays composable across Curve, Uniswap v4, and Morpho.
 
 ### Core (v6 — live)
 | Contract | Address |
@@ -152,7 +152,7 @@ A second subsystem in this repo (`src/vault/`): an ERC-4626 wrapper for staked D
 | `InferenceVault` | ERC-4626 vault. Deposit DIEM → `DIEM.stake()` → mint wstDIEM. `creditDIEM()` accrues yield non-dilutively. Withdrawals are async via a redeem queue — `requestRedeem` enters a batch (~1-day open window), then a ~24h Venice unstake cooldown, then `claimRedeem` (~2 days total). |
 | `Router` | Multi-path entry/exit: `depositWETH` (WETH→DIEM→vault), `depositVVV` (VVV→sVVV→DIEM→vault), `exitToWETH` (wstDIEM→WETH via V4), plus single-tx flash-loan leverage (`loopDeposit` / `unloopDeposit`). |
 | `FeeRouter` | Aggregates protocol fee income (WETH / USDC / VVV / wstDIEM); routes per a configurable per-token `FeeMode`. |
-| `adapters/` | Venue adapters (`BaseInferenceAdapter` + AntSeed / Surplus / X402). Each receives inference-settlement USDC, swaps to DIEM, and calls `creditDIEM()`. |
+| `adapters/` | Venue adapters (`BaseInferenceAdapter` + AntSeed / Surplus / Gondola / X402; Gondola not deployed yet). Each receives inference-settlement USDC, swaps to DIEM, and calls `creditDIEM()`. |
 | `oracles/` | Morpho price oracles. `WstDiemVvvOracle` is fully on-chain (`convertToAssets()` × Aerodrome DIEM/VVV TWAP); `WstDiemDiemOracle` prices the wstDIEM/DIEM leverage market off the vault NAV. |
 | `WstDIEMHook` | Uniswap v4 dynamic-fee hook for the wstDIEM/WETH pool. |
 | `LiquidityManager` | Safe-owned manager for the wstDIEM/WETH v4 LP position. |

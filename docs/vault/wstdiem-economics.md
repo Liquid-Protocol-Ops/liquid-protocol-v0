@@ -103,7 +103,7 @@ Sources that increase the redemption rate:
 Sources that go to Safe treasury:
   Deposit fee (0.05%)
   Yield fee (5% of each creditDIEM, as wstDIEM)
-  Adapter operator cut (5% of inference USDC, held as wstDIEM)
+  Adapter operator cut (0% since 2026-10-22; was 5%, held as wstDIEM)
 
 No fee is taken from your shares after you deposit; the yield fee only reduces how fast the rate rises.
 ```
